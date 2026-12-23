@@ -1,19 +1,12 @@
 import type { NextConfig } from "next";
-import createMDX from "@next/mdx";
-
-const withMDX = createMDX({
-  extension: /\.(md|mdx)$/,
-});
 
 const nextConfig: NextConfig = {
-  output: "export", // enables static export
+  output: "export", // static HTML for GitHub Pages
   images: {
-    unoptimized: true, // Github Pages cannot optimize images
+    unoptimized: true, // GitHub Pages cannot run the image optimizer
   },
-  experimental: {
-    mdxRs: false,
-  },
-  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
 };
 
-export default withMDX(nextConfig);
+// MDX is compiled per post by next-mdx-remote (see lib/mdx.ts), so no
+// MDX webpack loader or custom pageExtensions are needed here.
+export default nextConfig;

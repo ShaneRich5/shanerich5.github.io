@@ -1,0 +1,2 @@
+import { site } from "@/lib/site";
+export default function About(){return <main className="mx-auto max-w-2xl px-6 py-20"><h1 className="text-5xl font-semibold tracking-tight">A personal corner of the internet.</h1><p className="mt-8 text-lg leading-8">A place for interesting finds, useful tools, and experiments. The collection will grow one entry at a time.</p><a className="mt-8 inline-block underline" href="https://github.com/ShaneRich5">{site.name} on GitHub ↗</a></main>}
