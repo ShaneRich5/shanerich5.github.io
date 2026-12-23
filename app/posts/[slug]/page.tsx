@@ -12,7 +12,9 @@ interface PageProps {
 }
 
 export function generateStaticParams() {
-  return getAllPosts().map((post) => ({ slug: post.slug }));
+  const posts = getAllPosts();
+  // Next static export needs one parameter when the collection is empty; this renders 404.
+  return posts.length ? posts.map((post) => ({ slug: post.slug })) : [{ slug: "_empty" }];
 }
 
 export async function generateMetadata({
@@ -84,3 +86,4 @@ export default async function PostPage({ params }: PageProps) {
     </main>
   );
 }
+

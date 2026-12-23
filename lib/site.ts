@@ -6,14 +6,14 @@ export const site = {
   name: "Shane Richards",
   // Used for canonical URLs, RSS and the sitemap. No trailing slash.
   url: "https://shanerich5.github.io",
-  tagline: "Writing about software, photography, and cities.",
+  tagline: "A place for the interesting.",
   description:
-    "The writing of Shane Richards: software engineering, photography, and notes on New York City, urbanism, and whatever else I happen to be paying attention to.",
+    "Tools, experiments, and interesting finds. A personal collection by Shane Richards.",
   /** Shown on the home page and /about. */
   intro:
     "I'm a software engineer in New York. I write here about the things I learn building software, and about what I notice walking around and photographing the city.",
   nav: [
-    { href: "/posts", label: "Writing" },
+    { href: "/posts", label: "Collection" },
     { href: "/topics", label: "Topics" },
     { href: "/about", label: "About" },
   ],
@@ -73,3 +73,4 @@ export function getTopic(slug: string) {
 export function topicLabel(slug: string) {
   return getTopic(slug)?.label ?? "Notes";
 }
+
